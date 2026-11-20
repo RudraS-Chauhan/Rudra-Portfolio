@@ -1,9 +1,10 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import { LiveProjectButton } from './LiveProjectButton';
 import { ProjectStatsSection } from './ProjectStatsSection';
 import { ProjectCaseStudy, CaseStudyDetail } from './ProjectCaseStudy';
+import { ProjectTechnicalDepth } from './ProjectTechnicalDepth';
 import { SEO } from './SEO';
 
 export interface ProjectData {
@@ -480,6 +481,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.description}
           </p>
         )}
+
+        {/* Visual Progress Bars: Technical Depth & Difficulty Data Visualization */}
+        <ProjectTechnicalDepth projectTitle={project.title} />
 
         {/* Local Screenshot Directory Helper Badge */}
         <div className="bg-[#141418] border border-white/10 rounded-2xl p-3 sm:p-4 text-xs font-mono text-[#D7E2EA]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">

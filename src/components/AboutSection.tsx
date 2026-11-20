@@ -87,7 +87,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick, onAi
         </FadeIn>
 
         {/* Animated Bio Paragraph */}
-        <div className="px-4">
+        <div className="relative px-4 w-full flex justify-center">
           <AnimatedText text="I am an AI Systems Builder and Full-Stack Engineer who translates complex technical challenges into scalable production software. From building EventFit AI — a catalog outfit recommendation engine — to engineering AtlasCV in private beta and leading control loops at ECHO-GATE Robotics, I focus on sub-second API speeds, resilient architectures, and pristine spatial UI. Let's engineer something extraordinary!" />
         </div>
 

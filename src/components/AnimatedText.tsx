@@ -25,7 +25,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
   text,
   className = '',
 }) => {
-  const containerRef = useRef<HTMLParagraphElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -39,10 +39,10 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
   let charIndexCounter = 0;
 
   return (
-    <p
-      ref={containerRef}
-      className={`relative text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px] text-[clamp(1rem,2vw,1.35rem)] select-none ${className}`}
-    >
+    <div ref={containerRef} className="relative w-full flex justify-center">
+      <p
+        className={`relative text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px] text-[clamp(1rem,2vw,1.35rem)] select-none ${className}`}
+      >
       {words.map((word, wordIndex) => {
         const chars = word.split('');
         return (
@@ -65,6 +65,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
           </span>
         );
       })}
-    </p>
+      </p>
+    </div>
   );
 };

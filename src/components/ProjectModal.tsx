@@ -12,6 +12,7 @@ import {
   MoveHorizontal,
 } from 'lucide-react';
 import { ProjectData, projectsData } from './ProjectsSection';
+import { ProjectTechnicalDepth } from './ProjectTechnicalDepth';
 import { soundEngine } from '../lib/soundEngine';
 
 interface ProjectModalProps {
@@ -300,6 +301,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   )}
                 </div>
               )}
+            </div>
+
+            {/* Technical Depth & Difficulty Progress Bars */}
+            <div className="my-6">
+              <ProjectTechnicalDepth projectTitle={project.title} />
             </div>
 
             {/* Key Deliverables */}
