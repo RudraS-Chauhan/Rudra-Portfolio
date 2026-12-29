@@ -22,6 +22,7 @@ export interface OtherProject {
   imageAlt: string;
   urlLabel: string;
   todoFilename: string;
+  objectPositionClass?: string;
 }
 
 export interface SkillGroup {
@@ -174,10 +175,11 @@ export const OTHER_PROJECTS: OtherProject[] = [
       'Concluded prototype built during the first semester of B.Tech.',
     ],
     stack: ['Arduino', 'Camera', 'LCD', 'Speaker'],
-    image: '/images/projects/echo-gate-main.jpg',
-    imageAlt: 'Echo Gate Arduino sign-language translation prototype hardware',
+    image: '/assets/aistudio/echo-gate-main_f051e467.jpg',
+    imageAlt: 'Echo Gate Arduino Uno prototype wired with breadboard, LCD screen, and speaker',
     urlLabel: 'hardware prototype · first semester',
-    todoFilename: 'public/images/projects/echo-gate-main.jpg',
+    todoFilename: 'public/assets/aistudio/echo-gate-main_f051e467.jpg',
+    objectPositionClass: 'object-center',
   },
 ];
 

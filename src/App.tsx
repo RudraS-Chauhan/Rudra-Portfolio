@@ -14,6 +14,7 @@ import { ScreenshotGallery } from './components/ScreenshotGallery';
 import { GitHubSection } from './components/GitHubSection';
 import { LiveClock } from './components/LiveClock';
 import { TechStack } from './components/TechStack';
+import { ContactForm } from './components/ContactForm';
 import { FadeIn } from './components/FadeIn';
 import {
   CERTIFICATIONS,
@@ -253,6 +254,7 @@ const PortfolioContent: React.FC = () => {
                           urlLabel={project.urlLabel}
                           todoFilename={project.todoFilename}
                           aspectClass="aspect-[4/3]"
+                          objectPositionClass={project.objectPositionClass}
                         />
 
                         <div>
@@ -404,81 +406,89 @@ const PortfolioContent: React.FC = () => {
           >
             <div className="mx-auto max-w-5xl px-6">
               <FadeIn>
-                <p className="font-mono text-xs text-ink-muted mb-2">07 · Contact</p>
-                <h2
-                  id="contact-heading"
-                  className="max-w-2xl text-2xl sm:text-3xl font-semibold tracking-tight text-ink [text-wrap:balance]"
-                >
-                  Open to paid Java backend and AI-tools internships.
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
-                  Available 20–30 hours per week, remote or in Delhi-NCR. Email is the fastest way to reach me.
-                </p>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                  <div className="lg:col-span-5">
+                    <p className="font-mono text-xs text-ink-muted mb-2">07 · Contact</p>
+                    <h2
+                      id="contact-heading"
+                      className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink [text-wrap:balance]"
+                    >
+                      Open to paid Java backend and AI-tools internships.
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                      Available 20–30 hours per week, remote or in Delhi-NCR. Send a message using the form or reach out directly by email.
+                    </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    {PROFILE.email}
-                  </a>
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
+                      >
+                        <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                        {PROFILE.email}
+                      </a>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent cursor-pointer whitespace-nowrap"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-4 w-4 text-accent" aria-hidden="true" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" aria-hidden="true" />
-                        Copy email
-                      </>
-                    )}
-                  </button>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent cursor-pointer whitespace-nowrap"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                            Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            Copy email
+                          </>
+                        )}
+                      </button>
 
-                  <a
-                    href={PROFILE.resumePdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
-                  >
-                    <FileText className="h-4 w-4" aria-hidden="true" />
-                    Resume (PDF)
-                  </a>
-                </div>
+                      <a
+                        href={PROFILE.resumePdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
+                      >
+                        <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                        Resume (PDF)
+                      </a>
+                    </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted">
-                  <span className="font-mono text-xs tabular-nums">{PROFILE.phone}</span>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-ink transition-colors"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-ink transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href={PROFILE.leetcodeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-ink transition-colors"
-                  >
-                    LeetCode
-                  </a>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm text-ink-muted">
+                      <span className="font-mono text-xs tabular-nums">{PROFILE.phone}</span>
+                      <a
+                        href={PROFILE.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-ink transition-colors"
+                      >
+                        GitHub
+                      </a>
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-ink transition-colors"
+                      >
+                        LinkedIn
+                      </a>
+                      <a
+                        href={PROFILE.leetcodeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-ink transition-colors"
+                      >
+                        LeetCode
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <ContactForm />
+                  </div>
                 </div>
               </FadeIn>
             </div>
