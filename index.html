@@ -1,29 +1,66 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rudra Singh Chauhan — Lead Engineer &amp; AI Systems Builder</title>
+    <title>Rudra Singh Chauhan — Software Developer (AI + Java)</title>
     <meta
       name="description"
-      content="Portfolio of Rudra Singh Chauhan: Lead Engineer at ECHO-GATE Robotics, Founder of AtlasCV, EventFit AI, and FOREFLEX-AMTU bionic hardware research."
+      content="Portfolio of Rudra Singh Chauhan, a 2nd-year B.Tech CSE (AI & ML) student at Galgotias University (Class of 2029) building Java backend systems and AI-assisted web applications."
     />
-    <meta property="og:title" content="Rudra Singh Chauhan — Lead Engineer & AI Systems Builder" />
+    <meta name="author" content="Rudra Singh Chauhan" />
+    <link rel="canonical" href="https://rudrasc.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rudrasc.vercel.app/" />
+    <meta property="og:title" content="Rudra Singh Chauhan — Software Developer (AI + Java)" />
     <meta
       property="og:description"
-      content="Designing seamless digital interactions, autonomous robotics, and production AI systems."
+      content="Java backend developer and AI-tools builder. Creator of ShareShelf (Java 17, Servlets, JDBC, MySQL) with 62 JUnit tests and 174 passing end-to-end checks."
     />
+    <meta property="og:site_name" content="Rudra Singh Chauhan" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rudra Singh Chauhan — Software Developer (AI + Java)" />
+    <meta
+      name="twitter:description"
+      content="2nd-year B.Tech CSE (AI & ML) student seeking paid Java backend and AI-tools software internships."
+    />
+
+    <!-- Fonts: Inter + Space Grotesk + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Minimal monogram favicon -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%230a0a0a'/><text x='50%' y='66%' font-family='Georgia, serif' font-style='italic' font-size='48' fill='%23f5f5f5' text-anchor='middle'>RC</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111827'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='600' font-size='26' fill='%23f9fafb'>RC</text></svg>"
     />
+
+    <!-- Pre-paint theme initialization: follows system preference unless user chose manually -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rsc-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Dev-only preview WebSocket disconnect guard -->
     <script>
       (function () {
         var isWsError = function (msg) {
@@ -65,8 +102,8 @@
       })();
     </script>
   </head>
-  <body class="bg-bg text-text-primary font-body antialiased selection:bg-[#4E85BF]/30 selection:text-white">
-    <div id="root" class="bg-bg min-h-screen"></div>
+  <body>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

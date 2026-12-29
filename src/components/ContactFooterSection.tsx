@@ -112,11 +112,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-2 text-text-primary/80">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
+        <div className="flex flex-wrap items-center justify-center gap-2 text-text-primary/80">
           <span>{RUDRA_PROFILE.availability}</span>
           <span aria-hidden="true" className="text-muted">
             ·

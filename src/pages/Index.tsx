@@ -2,20 +2,15 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HeroSection } from '../components/HeroSection';
 import { SelectedWorksSection } from '../components/SelectedWorksSection';
-import { JournalSection } from '../components/JournalSection';
+import { EngineeringShowcaseSection } from '../components/EngineeringShowcaseSection';
 import { ExplorationsSection } from '../components/ExplorationsSection';
 import { StatsSection } from '../components/StatsSection';
 import { ContactFooterSection } from '../components/ContactFooterSection';
 import {
   ProjectDetailModal,
-  JournalModal,
   ExplorationLightbox,
 } from '../components/LandingModals';
-import {
-  BentoProject,
-  JournalEntry,
-  ExplorationItem,
-} from '../data/rudraData';
+import { BentoProject, ExplorationItem } from '../data/rudraData';
 
 interface IndexProps {
   ready: boolean;
@@ -24,7 +19,6 @@ interface IndexProps {
 
 export const Index: React.FC<IndexProps> = ({ ready, onOpenContact }) => {
   const [selectedProject, setSelectedProject] = useState<BentoProject | null>(null);
-  const [selectedJournal, setSelectedJournal] = useState<JournalEntry | null>(null);
   const [selectedExploration, setSelectedExploration] =
     useState<ExplorationItem | null>(null);
 
@@ -40,7 +34,7 @@ export const Index: React.FC<IndexProps> = ({ ready, onOpenContact }) => {
 
       <SelectedWorksSection onSelectProject={setSelectedProject} />
 
-      <JournalSection onSelectJournal={setSelectedJournal} />
+      <EngineeringShowcaseSection onSelectProject={setSelectedProject} />
 
       <ExplorationsSection onSelectExploration={setSelectedExploration} />
 
@@ -52,10 +46,6 @@ export const Index: React.FC<IndexProps> = ({ ready, onOpenContact }) => {
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-      />
-      <JournalModal
-        entry={selectedJournal}
-        onClose={() => setSelectedJournal(null)}
       />
       <ExplorationLightbox
         item={selectedExploration}

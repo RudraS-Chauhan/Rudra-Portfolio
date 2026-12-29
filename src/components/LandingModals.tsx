@@ -18,6 +18,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   project,
   onClose,
 }) => {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
@@ -26,6 +32,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [project, onClose]);
+
+  const gallery = project?.gallery?.length
+    ? project.gallery
+    : project
+    ? [{ src: project.image, caption: project.title }]
+    : [];
+
+  const currentSlide = gallery[activeSlide] || gallery[0];
 
   return (
     <AnimatePresence>
@@ -56,31 +70,56 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
             <div className="aspect-[16/9] w-full bg-bg overflow-hidden relative">
               <img
-                src={project.image}
-                alt={project.title}
+                src={currentSlide?.src || project.image}
+                alt={currentSlide?.caption || project.title}
+                referrerPolicy="no-referrer"
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (img.src !== project.fallbackImage) {
                     img.src = project.fallbackImage;
                   }
                 }}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
+              {gallery.length > 1 && (
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
+                  <span className="text-xs text-white/80 truncate">
+                    {currentSlide?.caption}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {gallery.map((slide, idx) => (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        className={`px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer ${
+                          idx === activeSlide
+                            ? 'bg-white text-bg font-medium'
+                            : 'bg-black/60 text-white/80 hover:bg-black/80'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
               <div>
-                <div className="flex items-center gap-2 text-xs text-muted mb-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted mb-2">
                   <span>{project.number}</span>
                   <span aria-hidden="true">·</span>
                   <span>{project.category}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{project.status}</span>
+                  <span>{project.timeline}</span>
                 </div>
                 <h3 className="text-3xl sm:text-4xl font-display italic text-text-primary">
                   {project.title}
                 </h3>
+                <p className="text-xs text-[#89AACC] mt-1">{project.role}</p>
                 <p className="text-sm sm:text-base text-muted mt-3 leading-relaxed">
                   {project.summary}
                 </p>
@@ -94,22 +133,22 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-muted block mb-1">Key Benchmarks</span>
-                  <span className="text-xs sm:text-sm text-text-primary">
+                  <span className="text-xs text-muted block mb-1">Verified Evidence</span>
+                  <span className="text-xs sm:text-sm text-text-primary font-mono">
                     {project.metrics.join(' · ')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-muted block mb-1">Year</span>
-                  <span className="text-xs sm:text-sm text-text-primary tabular-nums">
-                    {project.year}
+                  <span className="text-xs text-muted block mb-1">Status</span>
+                  <span className="text-xs sm:text-sm text-text-primary">
+                    {project.status}
                   </span>
                 </div>
               </div>
 
               <div>
                 <h4 className="text-xs text-muted uppercase tracking-[0.2em] mb-3">
-                  Engineering Highlights
+                  Key Engineering Details
                 </h4>
                 <ul className="space-y-2 text-sm text-text-primary/85">
                   {project.highlights.map((item) => (
@@ -129,6 +168,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 >
                   Close
                 </button>
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stroke text-xs text-text-primary hover:border-[#89AACC] transition-colors"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 {project.link && (
                   <a
                     href={project.link}
@@ -137,17 +187,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-text-primary text-bg text-xs font-medium hover:opacity-90 transition-opacity"
                   >
                     <span>Launch Live App</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-                {!project.link && project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-text-primary text-bg text-xs font-medium hover:opacity-90 transition-opacity"
-                  >
-                    <span>View on GitHub</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -435,9 +474,9 @@ export const EditorialContactModal: React.FC<EditorialContactModalProps> = ({
                       onChange={(e) => setForm({ ...form, scope: e.target.value })}
                       className="w-full rounded-xl bg-bg border border-stroke px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-[#89AACC] cursor-pointer"
                     >
+                      <option value="Java & Backend Architecture">Java &amp; Backend Architecture</option>
                       <option value="AI & LLM Platform">AI &amp; LLM Platform</option>
                       <option value="Full-Stack Web Engineering">Full-Stack Web Engineering</option>
-                      <option value="Computer Vision & Robotics">Computer Vision &amp; Robotics</option>
                       <option value="Engineering Role / Collaboration">Engineering Role / Collaboration</option>
                     </select>
                   </div>

@@ -35,7 +35,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                 Featured <span className="font-display italic font-normal">projects</span>
               </h2>
               <p className="text-sm md:text-base text-muted mt-3 max-w-lg">
-                A selection of AI, robotics, and full-stack systems I&apos;ve built, from concept to launch.
+                Three live software systems—from transactional Java 17 backends to production AI career and campus styling tools.
               </p>
             </div>
 
@@ -55,11 +55,17 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* Bento Grid (7 / 5 / 5 / 7 alternating) */}
+        {/* Bento Grid (12 / 6 + 6 for 3 Live Systems) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
           {BENTO_PROJECTS.map((project, index) => {
             const colSpanClass =
-              project.span === 'wide' ? 'md:col-span-7' : 'md:col-span-5';
+              project.span === 'full'
+                ? 'md:col-span-12 md:h-[440px] lg:h-[460px]'
+                : project.span === 'half'
+                ? 'md:col-span-6 md:h-[380px] lg:h-[410px]'
+                : project.span === 'wide'
+                ? 'md:col-span-7 md:h-[400px] lg:h-[430px]'
+                : 'md:col-span-5 md:h-[400px] lg:h-[430px]';
 
             return (
               <motion.article
@@ -81,12 +87,13 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                     onSelectProject(project);
                   }
                 }}
-                className={`${colSpanClass} relative group bg-surface border border-stroke rounded-3xl overflow-hidden cursor-pointer aspect-[4/3] md:aspect-auto md:h-[400px] lg:h-[430px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]`}
+                className={`${colSpanClass} relative group bg-surface border border-stroke rounded-3xl overflow-hidden cursor-pointer aspect-[4/3] md:aspect-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]`}
               >
                 {/* Background Image */}
                 <img
                   src={project.image}
                   alt={project.title}
+                  referrerPolicy="no-referrer"
                   onError={(e) => {
                     const img = e.currentTarget;
                     if (img.src !== project.fallbackImage) {
@@ -94,7 +101,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                     }
                   }}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
                 {/* Halftone Overlay */}

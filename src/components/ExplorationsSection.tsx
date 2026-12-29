@@ -99,7 +99,7 @@ export const ExplorationsSection: React.FC<ExplorationsSectionProps> = ({
         </h2>
 
         <p className="text-sm md:text-base text-muted max-w-md mb-8 leading-relaxed">
-          Prototype interfaces, 3D bionic CAD assemblies, computer vision pipelines, and mathematical origami artifacts.
+          Real interface captures and shipped engineering screens from AtlasCV, EventFit AI, and ShareShelf.
         </p>
 
         <a

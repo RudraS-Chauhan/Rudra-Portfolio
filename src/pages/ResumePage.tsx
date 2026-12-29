@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check, Copy, Download, Printer } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, ExternalLink, Printer } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { RESUME_DATA, RUDRA_PROFILE } from '../data/rudraData';
+import { RESUME_DATA, RESUME_PDF_PATH, RUDRA_PROFILE } from '../data/rudraData';
 import { ContactFooterSection } from '../components/ContactFooterSection';
 
 interface ResumePageProps {
@@ -20,7 +20,7 @@ ${RUDRA_PROFILE.fullLocation} | ${RUDRA_PROFILE.phone} | ${RUDRA_PROFILE.email}
 SUMMARY
 ${RESUME_DATA.summary}
 
-EXPERIENCE
+EXPERIENCE & PROJECTS
 ${RESUME_DATA.experience
   .map(
     (exp) => `${exp.role} (${exp.period})\n${exp.points.map((p) => `- ${p}`).join('\n')}`
@@ -32,24 +32,20 @@ ${RESUME_DATA.education
   .map((ed) => `${ed.degree} — ${ed.institution} (${ed.period})`)
   .join('\n')}
 
-CERTIFICATIONS
+CERTIFICATIONS & JOB SIMULATIONS
 ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
+
+ACHIEVEMENTS & LEADERSHIP
+${RESUME_DATA.achievements.map((a) => `- ${a}`).join('\n')}
+
+LANGUAGES
+${RESUME_DATA.languages.map((l) => `- ${l}`).join('\n')}
   `.trim();
 
   const handleCopy = () => {
     navigator.clipboard.writeText(plainResumeText);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownload = () => {
-    const el = document.createElement('a');
-    const file = new Blob([plainResumeText], { type: 'text/plain' });
-    el.href = URL.createObjectURL(file);
-    el.download = 'Rudra_Singh_Chauhan_Resume.txt';
-    document.body.appendChild(el);
-    el.click();
-    document.body.removeChild(el);
   };
 
   return (
@@ -100,11 +96,11 @@ ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stroke bg-surface text-xs text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer"
             >
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <Check className="w-3.5 h-3.5 text-[#89AACC]" />
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
+              <span>{copied ? 'Copied' : 'Copy text'}</span>
             </button>
             <button
               type="button"
@@ -114,14 +110,23 @@ ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
               <Printer className="w-3.5 h-3.5" />
               <span>Print</span>
             </button>
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-text-primary text-bg text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
+            <a
+              href={RESUME_PDF_PATH}
+              download="Rudra_Singh_Chauhan_Resume.pdf"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-text-primary text-bg text-xs font-medium hover:opacity-90 transition-opacity"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download TXT</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
+            <a
+              href={RESUME_PDF_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stroke bg-surface text-xs text-text-primary hover:border-[#89AACC] transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>View PDF</span>
+            </a>
           </div>
         </div>
 
@@ -138,7 +143,7 @@ ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
         {/* Experience */}
         <section className="mb-14">
           <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-6">
-            Experience &amp; Leadership
+            Experience &amp; Projects
           </h2>
           <div className="space-y-8">
             {RESUME_DATA.experience.map((exp) => (
@@ -147,7 +152,7 @@ ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
                   <h3 className="text-lg sm:text-xl font-normal text-text-primary">
                     {exp.role}
                   </h3>
-                  <span className="text-xs text-muted tabular-nums">{exp.period}</span>
+                  <span className="text-xs text-muted tabular-nums shrink-0">{exp.period}</span>
                 </div>
                 <ul className="space-y-2 text-sm text-muted">
                   {exp.points.map((point) => (
@@ -162,41 +167,73 @@ ${RESUME_DATA.certifications.map((c) => `- ${c}`).join('\n')}
           </div>
         </section>
 
-        {/* Education & Certifications */}
+        {/* Education, Certifications, Achievements & Languages */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-stroke pt-10">
-          <section>
-            <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-5">
-              Education
-            </h2>
-            <div className="space-y-5">
-              {RESUME_DATA.education.map((edu) => (
-                <div key={edu.degree}>
-                  <h3 className="text-base font-medium text-text-primary">
-                    {edu.degree}
-                  </h3>
-                  <p className="text-sm text-muted mt-0.5">{edu.institution}</p>
-                  <div className="flex items-center gap-2 text-xs text-muted/80 mt-1">
-                    <span>{edu.period}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{edu.location}</span>
+          <section className="space-y-8">
+            <div>
+              <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-5">
+                Education
+              </h2>
+              <div className="space-y-5">
+                {RESUME_DATA.education.map((edu) => (
+                  <div key={edu.degree}>
+                    <h3 className="text-base font-medium text-text-primary">
+                      {edu.degree}
+                    </h3>
+                    <p className="text-sm text-muted mt-0.5">{edu.institution}</p>
+                    <div className="flex items-center gap-2 text-xs text-muted/80 mt-1">
+                      <span>{edu.period}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{edu.location}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-4">
+                Achievements &amp; Leadership
+              </h2>
+              <ul className="space-y-2.5 text-sm text-muted leading-relaxed">
+                {RESUME_DATA.achievements.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-[#89AACC] mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          <section>
-            <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-5">
-              Certifications
-            </h2>
-            <ul className="space-y-3 text-sm text-text-primary/85">
-              {RESUME_DATA.certifications.map((cert) => (
-                <li key={cert} className="flex items-start gap-2.5">
-                  <span className="w-1 h-1 rounded-full bg-[#89AACC] mt-2 shrink-0" />
-                  <span>{cert}</span>
-                </li>
-              ))}
-            </ul>
+          <section className="space-y-8">
+            <div>
+              <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-5">
+                Certifications &amp; Job Simulations
+              </h2>
+              <ul className="space-y-3 text-sm text-text-primary/85">
+                {RESUME_DATA.certifications.map((cert) => (
+                  <li key={cert} className="flex items-start gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-[#89AACC] mt-2 shrink-0" />
+                    <span>{cert}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs text-muted uppercase tracking-[0.25em] mb-4">
+                Languages
+              </h2>
+              <ul className="space-y-2 text-sm text-text-primary/85">
+                {RESUME_DATA.languages.map((lang) => (
+                  <li key={lang} className="flex items-start gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-[#89AACC] mt-2 shrink-0" />
+                    <span>{lang}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
       </div>
