@@ -69,6 +69,8 @@ export const PROFILE = {
   githubUsername: 'RudraS-Chauhan',
   githubUrl: 'https://github.com/RudraS-Chauhan',
   linkedinUrl: 'https://www.linkedin.com/in/rudrasc-tech/',
+  codolioUsername: 'rudra.chauhan',
+  codolioUrl: 'https://codolio.com/profile/rudra.chauhan',
   leetcodeUrl: 'https://leetcode.com/u/Rudra_Singh_Chauhan/',
   leetcodeSolved: 138,
   portfolioUrl: 'https://rudrasc.vercel.app',

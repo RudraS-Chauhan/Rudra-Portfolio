@@ -2,10 +2,13 @@ import React from 'react';
 import { ArrowUpRight, GitFork, Star } from 'lucide-react';
 import { PINNED_GITHUB_REPO, PROFILE } from '../data/portfolioData';
 import { useGitHubData } from '../hooks/useGitHubData';
+import { useCodolioData } from '../hooks/useCodolioData';
+import { CodolioBreakdown } from './CodolioBreakdown';
 import { FadeIn } from './FadeIn';
 
 export const GitHubSection: React.FC = () => {
   const { status, stats, repos } = useGitHubData();
+  const codolio = useCodolioData();
 
   return (
     <section
@@ -20,9 +23,9 @@ export const GitHubSection: React.FC = () => {
               <p className="font-mono text-xs text-ink-muted mb-2">04 · Open Source &amp; Practice</p>
               <h2
                 id="github-heading"
-                className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
+                className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
               >
-                GitHub &amp; LeetCode
+                GitHub &amp; Codolio
               </h2>
             </div>
 
@@ -37,22 +40,39 @@ export const GitHubSection: React.FC = () => {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
+                href={PROFILE.codolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink-muted transition-colors hover:text-ink whitespace-nowrap"
+              >
+                Codolio
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
                 href={PROFILE.leetcodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-ink-muted transition-colors hover:text-ink whitespace-nowrap"
               >
-                LeetCode ({PROFILE.leetcodeSolved} solved)
+                LeetCode
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           {/* Live stats row (clean unboxed hairline grid) */}
-          {status === 'ready' && (
+          {(status === 'ready' || codolio.status === 'ready') && (
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] text-ink-subtle">
               <span className="live-dot" aria-hidden="true" />
-              <span>Synced live from GitHub API</span>
+              <span>
+                Synced live from{' '}
+                {[
+                  status === 'ready' ? 'GitHub API' : null,
+                  codolio.status === 'ready' ? 'Codolio' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' & ')}
+              </span>
             </p>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-line divide-y sm:divide-y-0 sm:divide-x divide-line mb-10">
@@ -77,12 +97,24 @@ export const GitHubSection: React.FC = () => {
               </p>
             </div>
             <div className="py-5 sm:pl-6">
-              <p className="font-mono text-xs text-ink-muted">LeetCode problems solved</p>
+              <p className="font-mono text-xs text-ink-muted">Problems solved (Codolio)</p>
               <p className="mt-1.5 font-mono text-2xl font-medium text-ink tabular-nums">
-                {PROFILE.leetcodeSolved}
+                {codolio.status === 'loading'
+                  ? '—'
+                  : codolio.status === 'ready' && codolio.summary
+                  ? codolio.summary.totalSolved
+                  : 'See Codolio'}
               </p>
             </div>
           </div>
+
+          {/* Live sorted individual platform breakdown */}
+          <CodolioBreakdown
+            status={codolio.status}
+            summary={codolio.summary}
+            platforms={codolio.platforms}
+            onRefresh={codolio.refresh}
+          />
 
           {/* Pinned ShareShelf repository */}
           <div className="mb-8 rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent/60">

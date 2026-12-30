@@ -3,7 +3,7 @@ import { SKILL_GROUPS } from '../data/portfolioData';
 import { FadeIn } from './FadeIn';
 
 const GROUP_CONTEXT: Record<string, string> = {
-  Languages: 'Core languages across ShareShelf (Java 17, SQL), DSA practice (138 LeetCode solved), and Python coursework.',
+  Languages: 'Core languages across ShareShelf (Java 17, SQL), DSA practice tracked live on Codolio, and Python coursework.',
   'Backend & Data': 'Used in ShareShelf for MVC/DAO architecture, SELECT ... FOR UPDATE transactions, PBKDF2 hashing, and TiDB Cloud/MySQL.',
   'Tooling & Testing': 'Used to build, containerize, deploy, and validate ShareShelf (62 JUnit tests, 174 end-to-end checks on Render).',
   'AI Workflow': 'Applied to prompt, test, and deploy EventFit AI and AtlasCV with Google AI Studio.',
